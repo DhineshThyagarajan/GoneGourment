@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gonegourment
+    username: postgres
+    password: Iamone
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework: INFO
+    com.example.gonegourment: DEBUG
+
+cors:
+  allowed-origins: "http://localhost:5173,http://localhost:3000"
+
+app:
+  seed:
+    sample-sql: true        # keeps SQL seeding enabled
+    always-reseed: true     # force truncate + reseed every startup
